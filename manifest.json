@@ -1,0 +1,21 @@
+{
+  "name": "জন কল্যাণ সমিতি",
+  "short_name": "Kollan",
+  "start_url": "index.html",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#2563eb",
+  "description": "সমাজ সেবায় নিবেদিত প্রতিষ্ঠান",
+  "icons": [
+    {
+      "src": "logo/photo_2026-02-10_21-44-15.jpg",
+      "sizes": "192x192",
+      "type": "image/jpeg"
+    },
+    {
+      "src": "logo/photo_2026-02-10_21-44-15.jpg",
+      "sizes": "512x512",
+      "type": "image/jpeg"
+    }
+  ]
+}

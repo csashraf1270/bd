@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="bn">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>জন কল্যাণ সমিতি</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="manifest" href="manifest.json">
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('service-worker.js')
+                    .then(registration => {
+                        console.log('ServiceWorker registration successful with scope: ', registration.scope);
+                    })
+                    .catch(err => {
+                        console.log('ServiceWorker registration failed: ', err);
+                    });
+            });
+        }
+    </script>
+</head>
+
+<body>
+    <!-- নেভিগেশন বার -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <img src="logo/photo_2026-02-10_21-44-15.jpg" alt="Logo">
+                <h1>জন কল্যাণ সমিতি</h1>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html" class="active">হোম</a></li>
+                <li><a href="members/index.html">সদস্যবৃন্দ</a></li>
+                <li><a href="reports/index.html">রিপোর্ট</a></li>
+                <li><a href="payments/payment.html">পেমেন্ট করুন</a></li>
+                <li><a href="apk.html" style="color: var(--secondary-color); font-weight: bold;"><i
+                            class="fas fa-download"></i> অ্যাপ</a></li>
+                <li><a href="admin/login.html" class="admin-btn">এডমিন লগইন</a></li>
+            </ul>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+
+    <!-- প্রধান কন্টেন্ট -->
+    <header class="hero" style="padding: 3rem 2rem;">
+        <div class="hero-content">
+            <h2 id="newsFeedTitle"></h2>
+            <p>বিসমিল্লাহির রাহমানির রাহিম</p>
+        </div>
+    </header>
+    <main class="container">
+        <!-- নিউজ ফিড / পোস্ট সেকশন -->
+        <section class="news-feed">
+            <div id="posts-container" class="posts-feed">
+                <!-- পোস্টগুলি এখানে লোড হবে -->
+                <div class="loading-state" style="text-align: center; padding: 2rem;">
+                    <i class="fas fa-spinner fa-spin fa-2x"></i>
+                    <p>আপডেট লোড হচ্ছে...</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- পোস্ট বিস্তারিত মোডাল (ফেসবুক স্টাইল) -->
+    <div id="postDetailModal" class="post-detail-modal">
+        <div class="post-detail-content">
+            <span class="close-post-modal" onclick="closePostDetail()">&times;</span>
+            <div class="post-grid-layout">
+                <div class="post-visuals" id="modalPostImageCont">
+                    <img id="modalPostImage" src="" alt="">
+                </div>
+                <div class="post-info-pane">
+                    <div class="post-header-pane">
+                        <h3 id="modalPostTitle"></h3>
+                        <p id="modalPostMeta" class="post-meta"></p>
+                    </div>
+                    <div class="post-scrollable-content">
+                        <div class="post-text-pane">
+                            <p id="modalPostContent"></p>
+                        </div>
+                        <div class="post-comments-pane">
+                            <h4>কমেন্টসমূহ</h4>
+                            <div id="modalCommentsList" class="modal-comments-list">
+                                <!-- কমেন্ট এখানে আসবে -->
+                            </div>
+                        </div>
+                    </div>
+                    <div class="post-comment-input-pane">
+                        <form id="modalCommentForm" onsubmit="submitModalComment(event)">
+                            <div class="username-set-hint" id="usernameHint" style="display: none;">
+                                <small>আপনার নাম: <span id="currentUsernameDisplay"></span>
+                                    <a href="#" onclick="changeUsername(event)"
+                                        style="color: var(--primary-color);">পরিবর্তন করুন</a></small>
+                            </div>
+                            <div class="comment-input-grid">
+                                <input type="text" id="modalCommentInput" placeholder="আপনার কমেন্ট লিখুন..." required>
+                                <button type="submit"><i class="fas fa-paper-plane"></i></button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ফুটার -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>জন কল্যাণ সমিতি</h3>
+                <p>সমাজ সেবায় নিবেদিত প্রতিষ্ঠান</p>
+            </div>
+            <div class="footer-section">
+                <h3>যোগাযোগ</h3>
+                <p>ইমেইল: info@example.com</p>
+                <p>ফোন: ০১৭XX-XXXXXX</p>
+            </div>
+            <div class="footer-section">
+                <h3>দরকারী লিংক</h3>
+                <ul>
+                    <li><a href="members/index.html">সদস্যবৃন্দ</a></li>
+                    <li><a href="reports/index.html">রিপোর্ট</a></li>
+                    <li><a href="admin/login.html">এডমিন প্যানেল</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; ২০২৪ জন কল্যাণ সমিতি | সর্বস্বত্ব সংরক্ষিত</p>
+        </div>
+    </footer>
+
+    <script src="https://unpkg.com/@supabase/supabase-js"></script>
+    <script src="config.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>

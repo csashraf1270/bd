@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="bn">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>পেমেন্ট করুন - জন কল্যাণ সমিতি</title>
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .payment-form-container {
+            max-width: 600px;
+            margin: 2rem auto;
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: #374151;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.8rem;
+            border: 2px solid #e5e7eb;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary-color);
+        }
+
+        .file-upload {
+            border: 2px dashed #e5e7eb;
+            padding: 2rem;
+            text-align: center;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .file-upload:hover {
+            border-color: var(--primary-color);
+            background-color: #f9fafb;
+        }
+
+        .file-upload input {
+            display: none;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 1rem;
+            background: linear-gradient(135deg, var(--primary-color), #1e40af);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .submit-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .payment-info {
+            background: #f0f9ff;
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin-bottom: 2rem;
+            border-left: 4px solid var(--primary-color);
+        }
+
+        .payment-info h3 {
+            margin-bottom: 1rem;
+            color: var(--primary-color);
+        }
+
+        .preview-image {
+            max-width: 100%;
+            margin-top: 1rem;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- নেভিগেশন বার -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <img src="../logo/photo_2026-02-10_21-44-15.jpg" alt="Logo"
+                    style="height: 40px; width: 40px; object-fit: contain; border-radius: 8px;">
+                <h1 style="margin-left: 10px;">জন কল্যাণ সমিতি</h1>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="../index.html">হোম</a></li>
+                <li><a href="../members/index.html">সদস্যবৃন্দ</a></li>
+                <li><a href="../reports/index.html">রিপোর্ট</a></li>
+                <li><a href="payment.html" class="active">পেমেন্ট করুন</a></li>
+                <li><a href="../apk.html" style="color: var(--secondary-color); font-weight: bold;"><i
+                            class="fas fa-download"></i> অ্যাপ</a></li>
+                <li><a href="../admin/login.html" class="admin-btn">এডমিন লগইন</a></li>
+            </ul>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- হিরো সেকশন -->
+    <header class="hero" style="padding: 3rem 2rem;">
+        <div class="hero-content">
+            <h2>পেমেন্ট করুন</h2>
+            <p>মাসিক চাঁদা জমা দিন</p>
+        </div>
+    </header>
+
+    <!-- প্রধান কন্টেন্ট -->
+    <main class="container">
+        <div class="payment-form-container">
+            <!-- পেমেন্ট তথ্য -->
+            <div class="payment-info">
+                <h3><i class="fas fa-info-circle"></i> পেমেন্ট তথ্য</h3>
+                <p id="bkashRow"><strong>বিকাশ নম্বর:</strong> <span id="displayBkash">01XXX-XXXXXX</span></p>
+                <p id="nagadRow"><strong>নগদ নম্বর:</strong> <span id="displayNagad">01XXX-XXXXXX</span></p>
+                <p id="rocketRow" style="display: none;"><strong>রকেট নম্বর:</strong> <span id="displayRocket"></span>
+                </p>
+                <p><strong>মাসিক চাঁদা:</strong> <span id="displayFee">৫০০</span> টাকা</p>
+                <p style="margin-top: 1rem; color: #666; font-size: 0.9rem;">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    পেমেন্ট করার পর স্ক্রিনশট আপলোড করুন এবং ফর্ম সাবমিট করুন
+                </p>
+            </div>
+
+            <!-- পেমেন্ট ফর্ম -->
+            <form id="paymentForm">
+                <div class="form-group">
+                    <label for="memberSelect">
+                        <i class="fas fa-user"></i> সদস্য নির্বাচন করুন
+                    </label>
+                    <select id="memberSelect" required>
+                        <option value="">সদস্য নির্বাচন করুন...</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="amount">
+                        <i class="fas fa-money-bill"></i> পরিমাণ (টাকা)
+                    </label>
+                    <input type="number" id="amount" value="500" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="paymentMethod">
+                        <i class="fas fa-credit-card"></i> পেমেন্ট মাধ্যম
+                    </label>
+                    <select id="paymentMethod" required>
+                        <option value="">নির্বাচন করুন...</option>
+                        <option value="bkash">বিকাশ</option>
+                        <option value="nagad">নগদ</option>
+                        <option value="rocket">রকেট</option>
+                        <option value="bank">ব্যাংক ট্রান্সফার</option>
+                        <option value="cash">ক্যাশ</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="transactionId">
+                        <i class="fas fa-hashtag"></i> ট্রানজেকশন আইডি (যদি থাকে)
+                    </label>
+                    <input type="text" id="transactionId" placeholder="ট্রানজেকশন আইডি লিখুন">
+                </div>
+
+                <div class="form-group">
+                    <label for="note">
+                        <i class="fas fa-comment"></i> নোট (ঐচ্ছিক)
+                    </label>
+                    <textarea id="note" rows="3" placeholder="কোন বিশেষ নোট থাকলে লিখুন..."></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label>
+                        <i class="fas fa-image"></i> পেমেন্ট স্ক্রিনশট আপলোড করুন
+                    </label>
+                    <div class="file-upload" onclick="document.getElementById('screenshot').click()">
+                        <i class="fas fa-cloud-upload-alt" style="font-size: 3rem; color: var(--primary-color);"></i>
+                        <p>ক্লিক করে ছবি আপলোড করুন</p>
+                        <p style="font-size: 0.9rem; color: #666;">PNG, JPG, JPEG (সর্বোচ্চ 5MB)</p>
+                        <input type="file" id="screenshot" accept="image/*" required>
+                    </div>
+                    <div id="imagePreview"></div>
+                </div>
+
+                <button type="submit" class="submit-btn" id="submitBtn">
+                    <i class="fas fa-paper-plane"></i> পেমেন্ট সাবমিট করুন
+                </button>
+            </form>
+        </div>
+    </main>
+
+    <!-- ফুটার -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>জন কল্যাণ সমিতি</h3>
+                <p>সমাজ সেবায় নিবেদিত প্রতিষ্ঠান</p>
+            </div>
+            <div class="footer-section">
+                <h3>যোগাযোগ</h3>
+                <p>ইমেইল: info@example.com</p>
+                <p>ফোন: ০১৭XX-XXXXXX</p>
+            </div>
+            <div class="footer-section">
+                <h3>দরকারী লিংক</h3>
+                <ul>
+                    <li><a href="../members/index.html">সদস্যবৃন্দ</a></li>
+                    <li><a href="../reports/index.html">রিপোর্ট</a></li>
+                    <li><a href="../admin/login.html">এডমিন প্যানেল</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; ২০২৪ জন কল্যাণ সমিতি | সর্বস্বত্ব সংরক্ষিত</p>
+        </div>
+    </footer>
+
+    <script src="https://unpkg.com/@supabase/supabase-js"></script>
+    <script src="../config.js"></script>
+    <script src="../script.js"></script>
+    <script>
+        let selectedFile = null;
+
+        // সদস্য ড্রপডাউন লোড করুন
+        async function populateMemberSelect() {
+            try {
+                const { data: members, error } = await window.supabaseClient
+                    .from('members')
+                    .select('id, name')
+                    .eq('is_active', true)
+                    .order('name');
+
+                if (error) throw error;
+
+                const select = document.getElementById('memberSelect');
+                // ক্লিয়ার করুন যাতে ডুপ্লিকেট না হয়
+                select.innerHTML = '<option value="">সদস্য নির্বাচন করুন...</option>';
+
+                members.forEach(member => {
+                    const option = document.createElement('option');
+                    option.value = member.id;
+                    option.textContent = member.name;
+                    select.appendChild(option);
+                });
+            } catch (error) {
+                console.error('Error loading members:', error);
+            }
+        }
+
+        // ছবি প্রিভিউ
+        document.getElementById('screenshot').addEventListener('change', function (e) {
+            const file = e.target.files[0];
+            if (file) {
+                selectedFile = file;
+                const reader = new FileReader();
+                reader.onload = function (e) {
+                    document.getElementById('imagePreview').innerHTML =
+                        `<img src="${e.target.result}" class="preview-image" alt="Preview">`;
+                };
+                reader.readAsDataURL(file);
+            }
+        });
+
+        // ফর্ম সাবমিট
+        document.getElementById('paymentForm').addEventListener('submit', async function (e) {
+            e.preventDefault();
+
+            const submitBtn = document.getElementById('submitBtn');
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> সাবমিট হচ্ছে...';
+
+            try {
+                const memberId = document.getElementById('memberSelect').value;
+                const amount = document.getElementById('amount').value;
+                const paymentMethod = document.getElementById('paymentMethod').value;
+                const transactionId = document.getElementById('transactionId').value;
+                const note = document.getElementById('note').value;
+
+                // ছবি আপলোড করুন
+                let screenshotUrl = null;
+                if (selectedFile) {
+                    const fileName = `payment_${Date.now()}_${selectedFile.name.replace(/\s+/g, '_')}`;
+                    const { data: uploadData, error: uploadError } = await window.supabaseClient.storage
+                        .from('payment-screenshots')
+                        .upload(fileName, selectedFile);
+
+                    if (uploadError) {
+                        console.error('Upload error:', uploadError);
+                        throw new Error('ছবি আপলোড করতে সমস্যা হয়েছে। দয়া করে আপনার ইন্টারনেট কানেকশন চেক করুন অথবা ছোট সাইজের ছবি ব্যবহার করুন। ' + uploadError.message);
+                    }
+
+                    const { data: urlData } = window.supabaseClient.storage
+                        .from('payment-screenshots')
+                        .getPublicUrl(fileName);
+                    screenshotUrl = urlData.publicUrl;
+                } else {
+                    throw new Error('পেমেন্টের স্ক্রিনশট আপলোড করা বাধ্যতামূলক।');
+                }
+
+                // পেমেন্ট ডেটা সেভ করুন
+                const paymentData = {
+                    member_id: memberId,
+                    amount: parseFloat(amount),
+                    payment_method: paymentMethod,
+                    transaction_id: transactionId || null,
+                    note: note || '',
+                    status: 'pending',
+                    payment_date: new Date().toISOString().split('T')[0] // শুধুমাত্র তারিখ
+                };
+
+                // ছবি আপলোড করুন
+                if (screenshotUrl) {
+                    paymentData.screenshot_url = screenshotUrl;
+                }
+
+                const { data, error } = await window.supabaseClient
+                    .from('payments')
+                    .insert([paymentData]);
+
+                if (error) {
+                    console.error('Supabase Error details:', error);
+                    throw error;
+                }
+
+                alert('পেমেন্ট সফলভাবে সাবমিট হয়েছে! এডমিন অনুমোদনের জন্য অপেক্ষা করুন।');
+                this.reset();
+                document.getElementById('imagePreview').innerHTML = '';
+                selectedFile = null;
+
+            } catch (error) {
+                console.error('Error submitting payment:', error);
+                alert('পেমেন্ট সাবমিট করতে সমস্যা হয়েছে: ' + (error.message || 'আবার চেষ্টা করুন।'));
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = '<i class="fas fa-paper-plane"></i> পেমেন্ট সাবমিট করুন';
+            }
+        });
+
+        // সেটিংস লোড করুন
+        function loadSettings() {
+            const saved = localStorage.getItem('siteSettings');
+            if (saved) {
+                const settings = JSON.parse(saved);
+
+                // নাম আপডেট
+                if (settings.siteName) {
+                    document.title = `পেমেন্ট করুন - ${settings.siteName}`;
+                    document.querySelector('.logo h1').textContent = settings.siteName;
+                    document.querySelector('.footer-section h3').textContent = settings.siteName;
+                }
+
+                if (settings.logoUrl) {
+                    const logoImg = document.querySelector('.logo img');
+                    if (logoImg) logoImg.src = settings.logoUrl;
+                }
+
+                // পেমেন্ট ডিটেইলস আপডেট
+                if (settings.bkashNumber) {
+                    document.getElementById('displayBkash').textContent = settings.bkashNumber;
+                    document.getElementById('bkashRow').style.display = 'block';
+                } else {
+                    document.getElementById('bkashRow').style.display = 'none';
+                }
+
+                if (settings.nagadNumber) {
+                    document.getElementById('displayNagad').textContent = settings.nagadNumber;
+                    document.getElementById('nagadRow').style.display = 'block';
+                } else {
+                    document.getElementById('nagadRow').style.display = 'none';
+                }
+
+                if (settings.rocketNumber) {
+                    document.getElementById('displayRocket').textContent = settings.rocketNumber;
+                    document.getElementById('rocketRow').style.display = 'block';
+                }
+
+                if (settings.monthlyFee) {
+                    document.getElementById('displayFee').textContent = settings.monthlyFee;
+                    document.getElementById('amount').value = settings.monthlyFee;
+                }
+
+                // ফুটার কন্টাক্ট
+                if (settings.contactEmail) {
+                    document.querySelector('.footer-section p:nth-child(2)').textContent = `ইমেইল: ${settings.contactEmail}`;
+                }
+                if (settings.contactPhone) {
+                    document.querySelector('.footer-section p:nth-child(3)').textContent = `ফোন: ${settings.contactPhone}`;
+                }
+            }
+        }
+
+        // পেজ লোড হলে সদস্য লোড করুন
+        document.addEventListener('DOMContentLoaded', () => {
+            loadSettings();
+            populateMemberSelect();
+        });
+    </script>
+</body>
+
+</html>

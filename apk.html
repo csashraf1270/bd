@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="bn">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>অ্যাপ ডাউনলোড - জন কল্যাণ সমিতি</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="manifest" href="manifest.json">
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('service-worker.js')
+                    .then(registration => {
+                        console.log('ServiceWorker registration successful with scope: ', registration.scope);
+                    })
+                    .catch(err => {
+                        console.log('ServiceWorker registration failed: ', err);
+                    });
+            });
+        }
+    </script>
+    <style>
+        .download-hero {
+            background: linear-gradient(135deg, var(--primary-color), #4f46e5);
+            color: white;
+            text-align: center;
+            padding: 4rem 2rem;
+            border-radius: 0 0 50px 50px;
+            margin-bottom: 3rem;
+        }
+
+        .download-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .download-card {
+            background: white;
+            border-radius: 20px;
+            padding: 3rem;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            max-width: 600px;
+            margin: 0 auto;
+            position: relative;
+            margin-top: -50px;
+        }
+
+        .app-icon {
+            width: 120px;
+            height: 120px;
+            background: white;
+            border-radius: 25px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            margin: -90px auto 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 4px solid white;
+        }
+
+        .app-icon img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 20px;
+        }
+
+        .download-btn-large {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            background: var(--secondary-color);
+            color: white;
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            font-weight: 700;
+            text-decoration: none;
+            transition: all 0.3s;
+            margin-top: 2rem;
+            box-shadow: 0 4px 15px rgba(16, 185, 129, 0.4);
+        }
+
+        .download-btn-large:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(16, 185, 129, 0.5);
+            background: #059669;
+        }
+
+        .features-list {
+            text-align: left;
+            margin: 2rem auto;
+            max-width: 400px;
+        }
+
+        .features-list li {
+            list-style: none;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.1rem;
+            color: #4b5563;
+        }
+
+        .features-list i {
+            color: var(--secondary-color);
+            font-size: 1.2rem;
+        }
+
+        .steps-section {
+            margin: 4rem 0;
+            text-align: center;
+        }
+
+        .step-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .step-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            position: relative;
+        }
+
+        .step-number {
+            position: absolute;
+            top: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 40px;
+            height: 40px;
+            background: var(--primary-color);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1.2rem;
+            border: 3px solid white;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- নেভিগেশন বার -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <img src="logo/photo_2026-02-10_21-44-15.jpg" alt="Logo">
+                <h1>জন কল্যাণ সমিতি</h1>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html">হোম</a></li>
+                <li><a href="members/index.html">সদস্যবৃন্দ</a></li>
+                <li><a href="reports/index.html">রিপোর্ট</a></li>
+                <li><a href="payments/payment.html">পেমেন্ট করুন</a></li>
+                <li><a href="apk.html" class="active" style="color: var(--secondary-color); font-weight: bold;"><i
+                            class="fas fa-download"></i> অ্যাপ</a></li>
+                <li><a href="admin/login.html" class="admin-btn">এডমিন লগইন</a></li>
+            </ul>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <header class="download-hero">
+        <div class="download-content">
+            <h1 style="font-size: 2.5rem; margin-bottom: 1rem;">মোবাইল অ্যাপ ডাউনলোড করুন</h1>
+            <p style="font-size: 1.2rem; opacity: 0.9;">সহজে সেবা পেতে আমাদের অফিসিয়াল অ্যাপটি ব্যবহার করুন</p>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="download-card">
+            <div class="app-icon">
+                <img src="logo/photo_2026-02-10_21-44-15.jpg" alt="App Icon">
+            </div>
+            <h2 style="color: #1e293b; margin-bottom: 0.5rem;">জন কল্যাণ সমিতি অ্যাপ</h2>
+            <p style="color: #64748b;">ওয়েব অ্যাপ (PWA) | সাইজ < ১ এমবি</p>
+
+                    <ul class="features-list">
+                        <li><i class="fas fa-check-circle"></i> সহজে চাঁদা প্রদান করুন</li>
+                        <li><i class="fas fa-check-circle"></i> সকল সদস্যের তালিকা দেখুন</li>
+                        <li><i class="fas fa-check-circle"></i> আর্থিক রিপোর্ট চেক করুন</li>
+                        <li><i class="fas fa-check-circle"></i> অফলাইন সাপোর্ট</li>
+                    </ul>
+
+                    <button id="installBtn" class="download-btn-large"
+                        style="border: none; cursor: pointer; display: none;">
+                        <i class="fas fa-download"></i> ইনস্টল করুন
+                    </button>
+                    <p id="installInstruction" style="margin-top: 1rem; color: #94a3b8; font-size: 0.9rem;">
+                        ব্রাউজারের মেনু থেকে "Add to Home Screen" বা "Install App" অপশনটি সিলেক্ট করুন।
+                    </p>
+        </div>
+
+        <section class="steps-section">
+            <h2 class="section-title">ইনস্টল করার নিয়ম</h2>
+            <div class="step-grid">
+                <div class="step-card">
+                    <div class="step-number">১</div>
+                    <i class="fas fa-ellipsis-v"
+                        style="font-size: 2rem; color: var(--primary-color); margin: 1rem 0;"></i>
+                    <h3>মেনু খুলুন</h3>
+                    <p>আপনার ব্রাউজারের (Chrome/Safari) মেনু বা ৩টি ডট আইকনে ক্লিক করুন।</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">২</div>
+                    <i class="fas fa-plus-square"
+                        style="font-size: 2rem; color: var(--primary-color); margin: 1rem 0;"></i>
+                    <h3>হোম স্ক্রিনে যোগ করুন</h3>
+                    <p>"Add to Home Screen" বা "Install App" অপশনটি সিলেক্ট করুন।</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">৩</div>
+                    <i class="fas fa-mobile-alt"
+                        style="font-size: 2rem; color: var(--primary-color); margin: 1rem 0;"></i>
+                    <h3>ব্যবহার শুরু করুন</h3>
+                    <p>এখন এটি আপনার ফোনে একটি অ্যাপের মতো ইনস্টল হয়ে যাবে।</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        let deferredPrompt;
+        const installBtn = document.getElementById('installBtn');
+        const installInstruction = document.getElementById('installInstruction');
+
+        window.addEventListener('beforeinstallprompt', (e) => {
+            // Prevent Chrome 67 and earlier from automatically showing the prompt
+            e.preventDefault();
+            // Stash the event so it can be triggered later.
+            deferredPrompt = e;
+            // Update UI to notify the user they can add to home screen
+            installBtn.style.display = 'inline-flex';
+            installInstruction.style.display = 'none'; // বাটন থাকলে নির্দেশনার দরকার নেই
+        });
+
+        installBtn.addEventListener('click', (e) => {
+            // Hide the app provided install promotion
+            installBtn.style.display = 'none';
+            // Show the install prompt
+            deferredPrompt.prompt();
+            // Wait for the user to respond to the prompt
+            deferredPrompt.userChoice.then((choiceResult) => {
+                if (choiceResult.outcome === 'accepted') {
+                    console.log('User accepted the A2HS prompt');
+                } else {
+                    console.log('User dismissed the A2HS prompt');
+                }
+                deferredPrompt = null;
+            });
+        });
+    </script>
+
+    <!-- ফুটার -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>জন কল্যাণ সমিতি</h3>
+                <p>সমাজ সেবায় নিবেদিত প্রতিষ্ঠান</p>
+            </div>
+            <div class="footer-section">
+                <h3>যোগাযোগ</h3>
+                <p>ইমেইল: info@example.com</p>
+                <p>ফোন: ০১৭XX-XXXXXX</p>
+            </div>
+            <div class="footer-section">
+                <h3>দরকারী লিংক</h3>
+                <ul>
+                    <li><a href="members/index.html">সদস্যবৃন্দ</a></li>
+                    <li><a href="reports/index.html">রিপোর্ট</a></li>
+                    <li><a href="admin/login.html">এডমিন প্যানেল</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; ২০২৪ জন কল্যাণ সমিতি | সর্বস্বত্ব সংরক্ষিত</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

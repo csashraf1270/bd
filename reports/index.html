@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="bn">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>রিপোর্ট - জন কল্যাণ সমিতি</title>
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .report-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            margin-bottom: 2rem;
+        }
+
+        .report-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid #e5e7eb;
+        }
+
+        .report-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1rem;
+        }
+
+        .report-table th,
+        .report-table td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .report-table th {
+            background-color: #f9fafb;
+            font-weight: 600;
+            color: #374151;
+        }
+
+        .report-table tr:hover {
+            background-color: #f9fafb;
+        }
+
+        .export-btn {
+            background-color: var(--secondary-color);
+            color: white;
+            padding: 0.6rem 1.2rem;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .export-btn:hover {
+            background-color: #0da271;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- নেভিগেশন বার -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo" style="display: flex; align-items: center; gap: 12px;">
+                <img src="../logo/photo_2026-02-10_21-44-15.jpg" alt="Logo"
+                    style="height: 40px; width: 40px; object-fit: contain; border-radius: 8px;">
+                <h1 style="color: var(--primary-color); font-size: 1.4rem; margin: 0;">জন কল্যাণ সমিতি</h1>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="../index.html">হোম</a></li>
+                <li><a href="../members/index.html">সদস্যবৃন্দ</a></li>
+                <li><a href="index.html" class="active">রিপোর্ট</a></li>
+                <li><a href="../payments/payment.html">পেমেন্ট করুন</a></li>
+                <li><a href="../apk.html" style="color: var(--secondary-color); font-weight: bold;"><i
+                            class="fas fa-download"></i> অ্যাপ</a></li>
+                <li><a href="../admin/login.html" class="admin-btn">এডমিন লগইন</a></li>
+            </ul>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- হিরো সেকশন -->
+    <header class="hero" style="padding: 3rem 2rem;">
+        <div class="hero-content">
+            <h2>আর্থিক রিপোর্ট</h2>
+            <p>সমিতির সম্পূর্ণ আর্থিক হিসাব</p>
+        </div>
+    </header>
+
+    <!-- প্রধান কন্টেন্ট -->
+    <main class="container">
+        <!-- আর্থিক সারসংক্ষেপ -->
+        <section class="financial-summary">
+            <h2 class="section-title">আর্থিক সারসংক্ষেপ</h2>
+            <div class="summary-cards">
+                <div class="summary-card income">
+                    <h3>মোট আয়</h3>
+                    <p id="total-income">০ টাকা</p>
+                </div>
+                <div class="summary-card expense">
+                    <h3>মোট ব্যয়</h3>
+                    <p id="total-expense">০ টাকা</p>
+                </div>
+                <div class="summary-card balance">
+                    <h3>বর্তমান ব্যালেন্স</h3>
+                    <p id="current-balance">০ টাকা</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- আয়ের রিপোর্ট -->
+        <section class="report-card">
+            <div class="report-header">
+                <h3><i class="fas fa-arrow-up" style="color: var(--secondary-color);"></i> আয়ের বিবরণ</h3>
+                <button class="export-btn" onclick="exportReport('income')">
+                    <i class="fas fa-download"></i> এক্সপোর্ট
+                </button>
+            </div>
+            <div id="income-report">
+                <div class="loading-spinner"><i class="fas fa-spinner fa-spin"></i> লোড হচ্ছে...</div>
+            </div>
+        </section>
+
+        <!-- ব্যয়ের রিপোর্ট -->
+        <section class="report-card">
+            <div class="report-header">
+                <h3><i class="fas fa-arrow-down" style="color: var(--danger-color);"></i> ব্যয়ের বিবরণ</h3>
+                <button class="export-btn" onclick="exportReport('expense')">
+                    <i class="fas fa-download"></i> এক্সপোর্ট
+                </button>
+            </div>
+            <div id="expense-report">
+                <div class="loading-spinner"><i class="fas fa-spinner fa-spin"></i> লোড হচ্ছে...</div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ফুটার -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>জন কল্যাণ সমিতি</h3>
+                <p>সমাজ সেবায় নিবেদিত প্রতিষ্ঠান</p>
+            </div>
+            <div class="footer-section">
+                <h3>যোগাযোগ</h3>
+                <p>ইমেইল: info@example.com</p>
+                <p>ফোন: ০১৭XX-XXXXXX</p>
+            </div>
+            <div class="footer-section">
+                <h3>দরকারী লিংক</h3>
+                <ul>
+                    <li><a href="../members/index.html">সদস্যবৃন্দ</a></li>
+                    <li><a href="index.html">রিপোর্ট</a></li>
+                    <li><a href="../admin/login.html">এডমিন প্যানেল</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; ২০২৪ জন কল্যাণ সমিতি | সর্বস্বত্ব সংরক্ষিত</p>
+        </div>
+    </footer>
+
+    <script src="https://unpkg.com/@supabase/supabase-js"></script>
+    <script src="../config.js"></script>
+    <script src="../script.js"></script>
+    <script>
+        // রিপোর্ট লোড করুন
+        async function loadReports() {
+            await loadFinancialSummary();
+            await loadIncomeReport();
+            await loadExpenseReport();
+        }
+
+        async function loadIncomeReport() {
+            try {
+                // ১. মেম্বার পেমেন্ট লোড করুন
+                const { data: payments, error: pError } = await window.supabaseClient
+                    .from('payments')
+                    .select('*, members(name)')
+                    .eq('status', 'approved')
+                    .order('payment_date', { ascending: false });
+
+                // ২. অন্যান্য আয় লোড করুন
+                const { data: transactions, error: tError } = await window.supabaseClient
+                    .from('transactions')
+                    .select('*')
+                    .eq('type', 'income')
+                    .order('created_at', { ascending: false });
+
+                if (pError) throw pError;
+                if (tError) throw tError;
+
+                const container = document.getElementById('income-report');
+
+                // সবকিছু একসাথে একটি অ্যারেতে নিন
+                let allIncome = [];
+                if (payments) {
+                    payments.forEach(p => {
+                        allIncome.push({
+                            date: p.payment_date,
+                            description: `${p.members?.name || 'অজানা সদস্য'} - মাসিক চাঁদা`,
+                            amount: p.amount
+                        });
+                    });
+                }
+                if (transactions) {
+                    transactions.forEach(t => {
+                        allIncome.push({
+                            date: t.date || t.created_at,
+                            description: t.description || 'অন্যান্য আয়',
+                            amount: t.amount
+                        });
+                    });
+                }
+
+                if (allIncome.length === 0) {
+                    container.innerHTML = '<p style="text-align: center; color: #666;">কোন আয়ের তথ্য পাওয়া যায়নি</p>';
+                    return;
+                }
+
+                // তারিখ অনুযায়ী সর্ট করুন (নতুনগুলো আগে)
+                allIncome.sort((a, b) => new Date(b.date) - new Date(a.date));
+
+                let tableHTML = `
+                    <table class="report-table">
+                        <thead>
+                            <tr>
+                                <th>তারিখ</th>
+                                <th>বিবরণ</th>
+                                <th>পরিমাণ</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                `;
+
+                allIncome.forEach(item => {
+                    tableHTML += `
+                        <tr>
+                            <td>${new Date(item.date).toLocaleDateString('bn-BD')}</td>
+                            <td>${item.description}</td>
+                            <td style="color: var(--secondary-color); font-weight: 600;">${formatCurrency(item.amount)}</td>
+                        </tr>
+                    `;
+                });
+
+                tableHTML += '</tbody></table>';
+                container.innerHTML = `<div class="report-scroll-wrapper">${tableHTML}</div>`;
+            } catch (error) {
+                console.error('Error loading income report:', error);
+                document.getElementById('income-report').innerHTML = '<p style="color: red;">ডেটা লোড করতে সমস্যা হয়েছে</p>';
+            }
+        }
+
+        async function loadExpenseReport() {
+            try {
+                const { data: transactions, error } = await window.supabaseClient
+                    .from('transactions')
+                    .select('*')
+                    .eq('type', 'expense')
+                    .order('created_at', { ascending: false });
+
+                if (error) throw error;
+
+                const container = document.getElementById('expense-report');
+                if (!transactions || transactions.length === 0) {
+                    container.innerHTML = '<p style="text-align: center; color: #666;">কোন ব্যয়ের তথ্য পাওয়া যায়নি</p>';
+                    return;
+                }
+
+                let tableHTML = `
+                    <table class="report-table">
+                        <thead>
+                            <tr>
+                                <th>তারিখ</th>
+                                <th>বিবরণ</th>
+                                <th>পরিমাণ</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                `;
+
+                transactions.forEach(t => {
+                    tableHTML += `
+                        <tr>
+                            <td>${new Date(t.created_at).toLocaleDateString('bn-BD')}</td>
+                            <td>${t.description || 'N/A'}</td>
+                            <td style="color: var(--danger-color); font-weight: 600;">${formatCurrency(t.amount)}</td>
+                        </tr>
+                    `;
+                });
+
+                tableHTML += '</tbody></table>';
+                container.innerHTML = `<div class="report-scroll-wrapper">${tableHTML}</div>`;
+            } catch (error) {
+                console.error('Error loading expense report:', error);
+                document.getElementById('expense-report').innerHTML = '<p style="color: red;">ডেটা লোড করতে সমস্যা হয়েছে</p>';
+            }
+        }
+
+        async function exportReport(type) {
+            try {
+                showNotification(`${type === 'income' ? 'আয়' : 'ব্যয়'} রিপোর্ট প্রসেস হচ্ছে...`, 'info');
+
+                let csv = '';
+                let filename = '';
+
+                if (type === 'income') {
+                    // ১. মেম্বার পেমেন্ট লোড করুন
+                    const { data: payments } = await window.supabaseClient
+                        .from('payments')
+                        .select('*, members(name)')
+                        .eq('status', 'approved')
+                        .order('payment_date', { ascending: false });
+
+                    // ২. অন্যান্য আয় লোড করুন
+                    const { data: transactions } = await window.supabaseClient
+                        .from('transactions')
+                        .select('*')
+                        .eq('type', 'income')
+                        .order('created_at', { ascending: false });
+
+                    csv = '\uFEFFতারিখ,বিবরণ,পরিমাণ\n';
+
+                    let allIncome = [];
+                    if (payments) {
+                        payments.forEach(p => {
+                            allIncome.push([
+                                new Date(p.payment_date).toLocaleDateString('bn-BD'),
+                                `${p.members?.name || 'অজানা সদস্য'} - মাসিক চাঁদা`,
+                                p.amount
+                            ]);
+                        });
+                    }
+                    if (transactions) {
+                        transactions.forEach(t => {
+                            allIncome.push([
+                                new Date(t.date || t.created_at).toLocaleDateString('bn-BD'),
+                                t.description || 'অন্যান্য আয়',
+                                t.amount
+                            ]);
+                        });
+                    }
+
+                    // সর্ট বাই ডেট
+                    allIncome.sort((a, b) => new Date(b[0]) - new Date(a[0]));
+                    allIncome.forEach(row => {
+                        csv += `"${row[0]}","${row[1]}","${row[2]}"\n`;
+                    });
+
+                    filename = 'income_report.csv';
+
+                } else {
+                    // ব্যয় রিপোর্ট
+                    const { data: transactions } = await window.supabaseClient
+                        .from('transactions')
+                        .select('*')
+                        .eq('type', 'expense')
+                        .order('created_at', { ascending: false });
+
+                    csv = '\uFEFFতারিখ,বিবরণ,পরিমাণ\n';
+                    if (transactions) {
+                        transactions.forEach(t => {
+                            csv += `"${new Date(t.date || t.created_at).toLocaleDateString('bn-BD')}","${t.description || 'N/A'}","${t.amount}"\n`;
+                        });
+                    }
+                    filename = 'expense_report.csv';
+                }
+
+                downloadCSV(csv, filename);
+                showNotification('রিপোর্ট সফলভাবে ডাউনলোড হয়েছে', 'success');
+
+            } catch (error) {
+                console.error('Export error:', error);
+                showNotification('এক্সপোর্ট করতে সমস্যা হয়েছে', 'error');
+            }
+        }
+
+        function downloadCSV(csv, filename) {
+            const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+            const link = document.createElement('a');
+            const url = URL.createObjectURL(blob);
+            link.setAttribute('href', url);
+            link.setAttribute('download', filename);
+            link.style.visibility = 'hidden';
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        }
+
+        // পেজ লোড হলে রিপোর্ট লোড করুন
+        document.addEventListener('DOMContentLoaded', loadReports);
+    </script>
+</body>
+
+</html>

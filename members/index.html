@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="bn">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>সদস্য তালিকা - জন কল্যাণ সমিতি</title>
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .members-header {
+            background: linear-gradient(135deg, var(--primary-color) 0%, #1d4ed8 100%);
+            color: white;
+            padding: 4rem 2rem;
+            text-align: center;
+            margin-bottom: 3rem;
+            border-radius: 0 0 50px 50px;
+        }
+
+        .members-header h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .search-container {
+            max-width: 600px;
+            margin: -30px auto 2rem;
+            position: relative;
+            z-index: 10;
+        }
+
+        .search-wrapper {
+            background: white;
+            padding: 10px;
+            border-radius: 50px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            display: flex;
+            align-items: center;
+        }
+
+        .search-wrapper i {
+            margin: 0 15px;
+            color: #94a3b8;
+        }
+
+        .search-wrapper input {
+            border: none;
+            outline: none;
+            width: 100%;
+            padding: 10px;
+            font-size: 1rem;
+        }
+
+        .page-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- নেভিগেশন বার -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <a href="../index.html" style="text-decoration: none; display: flex; align-items: center; gap: 12px;">
+                    <img src="../logo/photo_2026-02-10_21-44-15.jpg" alt="Logo"
+                        style="height: 40px; width: 40px; object-fit: contain; border-radius: 8px;">
+                    <h1 style="color: var(--primary-color); font-size: 1.4rem; margin: 0;">জন কল্যাণ সমিতি</h1>
+                </a>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="../index.html">হোম</a></li>
+                <li><a href="index.html" class="active">সদস্যবৃন্দ</a></li>
+                <li><a href="../reports/index.html">রিপোর্ট</a></li>
+                <li><a href="../payments/payment.html">পেমেন্ট করুন</a></li>
+                <li><a href="../apk.html" style="color: var(--secondary-color); font-weight: bold;"><i
+                            class="fas fa-download"></i> অ্যাপ</a></li>
+                <li><a href="../admin/login.html" class="admin-btn">এডমিন লগইন</a></li>
+            </ul>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <header class="members-header">
+        <h2>আমাদের সকল সদস্য</h2>
+        <p>একতাবদ্ধ সমাজ গড়তে আমরা প্রতিশ্রুতিবদ্ধ</p>
+    </header>
+
+    <div class="page-container">
+        <!-- সার্চ বক্স -->
+        <div class="search-container">
+            <div class="search-wrapper">
+                <i class="fas fa-search"></i>
+                <input type="text" id="memberSearch" placeholder="নাম বা পদবী দিয়ে খুঁজুন...">
+            </div>
+        </div>
+
+        <!-- ফিল্টার অপশন -->
+        <div class="filter-options">
+            <button class="filter-btn active" data-filter="all">সকল</button>
+            <button class="filter-btn" data-filter="paid">পেমেন্ট সম্পূর্ণ</button>
+            <button class="filter-btn" data-filter="pending">পেমেন্ট বকেয়া</button>
+        </div>
+
+        <!-- সদস্য তালিকা -->
+        <div id="members-container" class="members-grid">
+            <!-- সদস্য কার্ডগুলি এখানে লোড হবে -->
+            <div class="loading-state" style="text-align: center; padding: 3rem; grid-column: 1/-1;">
+                <i class="fas fa-spinner fa-spin fa-3x" style="color: var(--primary-color);"></i>
+                <p style="margin-top: 1rem;">সদস্য তালিকা লোড হচ্ছে...</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ফুটার -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>জন কল্যাণ সমিতি</h3>
+                <p>সমাজ সেবায় নিবেদিত প্রতিষ্ঠান</p>
+            </div>
+            <div class="footer-section">
+                <h3>যোগাযোগ</h3>
+                <p>ইমেইল: info@example.com</p>
+                <p>ফোন: ০১৭XX-XXXXXX</p>
+            </div>
+            <div class="footer-section">
+                <h3>দরকারী লিংক</h3>
+                <ul>
+                    <li><a href="index.html">সদস্যবৃন্দ</a></li>
+                    <li><a href="../reports/index.html">রিপোর্ট</a></li>
+                    <li><a href="../admin/login.html">এডমিন প্যানেল</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; ২০২৪ জন কল্যাণ সমিতি | সর্বস্বত্ব সংরক্ষিত</p>
+        </div>
+    </footer>
+
+    <script src="https://unpkg.com/@supabase/supabase-js"></script>
+    <script src="../config.js"></script>
+    <script>
+        // সদস্যদের জন্য আলাদা স্ক্রিপ্ট (পাথ সমস্যার কারণে ইনলাইন বা আলাদা ফাইল প্রয়োজন)
+        document.addEventListener('DOMContentLoaded', function () {
+            // সাইট সেটিংস লোড
+            if (window.loadSiteSettings) window.loadSiteSettings();
+
+            loadMembers();
+
+            // হ্যামবার্গার মেনু টগল
+            const hamburger = document.querySelector('.hamburger');
+            const navMenu = document.querySelector('.nav-menu');
+
+            if (hamburger) {
+                hamburger.addEventListener('click', function () {
+                    hamburger.classList.toggle('active');
+                    navMenu.classList.toggle('active');
+                });
+
+                // মেনু আইটেমে ক্লিক করলে মেনু বন্ধ করুন
+                document.querySelectorAll('.nav-menu a').forEach(item => {
+                    item.addEventListener('click', function () {
+                        hamburger.classList.remove('active');
+                        navMenu.classList.remove('active');
+                    });
+                });
+            }
+
+            // ফিল্টার বাটন
+            const filterButtons = document.querySelectorAll('.filter-btn');
+            filterButtons.forEach(button => {
+                button.addEventListener('click', function () {
+                    filterButtons.forEach(btn => btn.classList.remove('active'));
+                    this.classList.add('active');
+                    filterMemberCards(this.getAttribute('data-filter'));
+                });
+            });
+
+            // সার্চ লজিক
+            const searchInput = document.getElementById('memberSearch');
+            searchInput.addEventListener('input', function () {
+                const term = this.value.toLowerCase();
+                const cards = document.querySelectorAll('.member-card');
+                cards.forEach(card => {
+                    const name = card.querySelector('.member-name').textContent.toLowerCase();
+                    const position = card.querySelector('.member-position').textContent.toLowerCase();
+                    if (name.includes(term) || position.includes(term)) {
+                        card.style.display = 'block';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            });
+        });
+
+        async function loadMembers() {
+            try {
+                const { data: members, error } = await window.supabaseClient
+                    .from('members')
+                    .select('*')
+                    .eq('is_active', true);
+
+                if (error) throw error;
+
+                const container = document.getElementById('members-container');
+                container.innerHTML = '';
+
+                for (const member of members) {
+                    const { data: payment } = await window.supabaseClient
+                        .from('payments')
+                        .select('payment_date')
+                        .eq('member_id', member.id)
+                        .eq('status', 'approved')
+                        .order('payment_date', { ascending: false })
+                        .limit(1)
+                        .maybeSingle();
+
+                    const isPaid = payment && isCurrentMonthPaid(payment.payment_date);
+
+                    const photoHtml = member.photo_url ?
+                        `<img src="${member.photo_url}" alt="${member.name}" class="member-photo-main" onclick="viewFullImage('${member.photo_url}', '${member.name}')">` :
+                        `<div class="member-photo-placeholder-main"><i class="fas fa-user"></i></div>`;
+
+                    const card = `
+                        <div class="member-card ${isPaid ? 'paid' : 'pending'}" data-status="${isPaid ? 'paid' : 'pending'}">
+                            <div class="member-photo-container">
+                                ${photoHtml}
+                                <div class="status-badge-overlay ${isPaid ? 'paid' : 'pending'}">
+                                    ${isPaid ? '<i class="fas fa-check-circle"></i> পরিশোধিত' : '<i class="fas fa-clock"></i> বকেয়া'}
+                                </div>
+                            </div>
+                            <div class="member-card-body">
+                                <div class="member-info-content">
+                                    <h3 class="member-name">${member.name}</h3>
+                                    <p class="member-position">${member.position || 'সাধারণ সদস্য'}</p>
+                                    <div class="member-details-grid">
+                                        <div class="detail-item">
+                                            <i class="fas fa-phone"></i>
+                                            <span>${member.phone || 'নেই'}</span>
+                                        </div>
+                                        <div class="detail-item">
+                                            <i class="fas fa-calendar-alt"></i>
+                                            <span>যোগদান: ${formatDate(member.join_date)}</span>
+                                        </div>
+                                        <div class="detail-item" style="color: var(--primary-color); font-weight: 600;">
+                                            <i class="fas fa-sync-alt"></i>
+                                            <span>ধরন: ${formatSubscriptionType(member.subscription_type)}</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                    container.innerHTML += card;
+                }
+            } catch (error) {
+                console.error('Error:', error);
+            }
+        }
+
+        function formatSubscriptionType(type) {
+            if (!type) return 'মাসিক';
+            const types = {
+                'monthly': 'মাসিক',
+                'weekly': 'সাপ্তাহিক',
+                'yearly': 'বার্ষিক',
+                'once': 'এককালীন'
+            };
+            return types[type] || 'মাসিক';
+        }
+
+        function isCurrentMonthPaid(date) {
+            if (!date) return false;
+            const pDate = new Date(date);
+            const now = new Date();
+            return pDate.getMonth() === now.getMonth() && pDate.getFullYear() === now.getFullYear();
+        }
+
+        function formatDate(dateString) {
+            if (!dateString) return 'N/A';
+            return new Date(dateString).toLocaleDateString('bn-BD', {
+                day: 'numeric', month: 'long', year: 'numeric'
+            });
+        }
+
+        function filterMemberCards(filter) {
+            const cards = document.querySelectorAll('.member-card');
+            cards.forEach(card => {
+                const status = card.getAttribute('data-status');
+                card.style.display = (filter === 'all' || filter === status) ? 'block' : 'none';
+            });
+        }
+
+        function viewFullImage(url, name) {
+            let modal = document.getElementById('imageViewerModal');
+            if (!modal) {
+                modal = document.createElement('div');
+                modal.id = 'imageViewerModal';
+                modal.className = 'image-viewer-modal';
+                modal.innerHTML = `
+                    <span class="close-viewer">&times;</span>
+                    <div class="viewer-content">
+                        <img id="viewerImg" src="" alt="Full View">
+                        <p id="viewerCaption"></p>
+                    </div>
+                `;
+                document.body.appendChild(modal);
+                modal.querySelector('.close-viewer').onclick = () => modal.style.display = 'none';
+            }
+            document.getElementById('viewerImg').src = url;
+            document.getElementById('viewerCaption').textContent = name;
+            modal.style.display = 'flex';
+        }
+    </script>
+</body>
+
+</html>
